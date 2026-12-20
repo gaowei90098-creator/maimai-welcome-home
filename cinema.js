@@ -2,10 +2,15 @@
 const artFiles=(()=>{
   const inline=/* PACK */{};
   const pending=new Map(),loaded=new Map(),retries=new Map();
-  const url=id=>inline[id]||'art/'+id+'.webp'+(retries.has(id)?'?try='+retries.get(id):'');
+  const hosts=['https://gcore.jsdelivr.net/gh/gaowei90098-creator/maimai-welcome-home@3897a61ddcf1b1b37c12f810a5e9dd82ad9cb402/','https://cdn.jsdelivr.net/gh/gaowei90098-creator/maimai-welcome-home@3897a61ddcf1b1b37c12f810a5e9dd82ad9cb402/'];
+  const url=id=>{
+    if(inline[id])return inline[id];
+    const retry=retries.get(id)||0;
+    return hosts[retry%hosts.length]+'art/'+id+'.webp'+(retry?'?try='+retry:'');
+  };
   function load(id){
     if(pending.has(id))return pending.get(id);
-    const img=new Image();img.decoding='async';
+    const img=new Image();img.decoding='async';img.crossOrigin='anonymous';
     const job=new Promise((ok,no)=>{
       let active=true;
       function fail(){
@@ -13,7 +18,7 @@ const artFiles=(()=>{
         active=false;clearTimeout(timer);img.onload=img.onerror=null;
         pending.delete(id);retries.set(id,(retries.get(id)||0)+1);no(Error(id));
       }
-      const timer=setTimeout(fail,9000);
+      const timer=setTimeout(fail,25000);
       img.onerror=fail;
       img.onload=async()=>{
         try{await img.decode()}catch{}

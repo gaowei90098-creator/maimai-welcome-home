@@ -13,8 +13,12 @@ const roomSound = (() => {
       for(let i=0;i<array.length;i++)array[i]=binary.charCodeAt(i);
       bytes=array.buffer;
     }else{
-      const response=await fetch('music/'+name+'.mp3');
-      if(!response.ok)throw Error('music '+response.status);
+      const hosts=['https://gcore.jsdelivr.net/gh/gaowei90098-creator/maimai-welcome-home@3897a61ddcf1b1b37c12f810a5e9dd82ad9cb402/','https://cdn.jsdelivr.net/gh/gaowei90098-creator/maimai-welcome-home@3897a61ddcf1b1b37c12f810a5e9dd82ad9cb402/'];
+      let response;
+      for(const host of hosts){
+        try{response=await fetch(host+'music/'+name+'.mp3');if(response.ok)break}catch{}
+      }
+      if(!response?.ok)throw Error('music '+(response?.status||'offline'));
       bytes=await response.arrayBuffer();
     }
     return ctx.decodeAudioData(bytes);

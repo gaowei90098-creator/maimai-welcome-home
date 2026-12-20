@@ -1,0 +1,59 @@
+/* 点击位置一直留在麦麦身上，只有绘制层动。 */
+#room :is([data-do=cat],.biscuit,#packet){touch-action:none;-webkit-touch-callout:none}
+#room [data-do=cat]:active{transform:none;filter:none}
+#room .doll.live{background-image:none!important;overflow:visible}
+#room .live>canvas:not(.liveKitten){display:none}
+#room .liveKitten{position:absolute;left:0;bottom:0;display:block;width:100%;height:114.78%;pointer-events:none}
+#room #hero.live:after{display:none}
+#cookieFly{pointer-events:none;position:fixed;z-index:19;left:-25px;top:-27px;
+ width:50px;height:50px;border:3px solid #71331d;border-radius:48% 52% 51% 46%;
+ background:radial-gradient(circle at 25% 31%,#663422 7%,transparent 9%),radial-gradient(circle at 71% 34%,#683422 9%,transparent 11%),radial-gradient(circle at 49% 52%,#783820 7%,transparent 9%),radial-gradient(circle at 36% 80%,#7e3d21 7%,transparent 9%),radial-gradient(circle at 80% 72%,#74351f 6%,transparent 8%),#ffc16c;
+ box-shadow:inset 0 -4px 0 #d57c39,inset 0 2px #ffe0a0,0 4px 7px #552c264a}
+#echoToggle{position:absolute;z-index:4;left:16%;bottom:calc(var(--base) + var(--h)*.038 + min(var(--w)*.726,var(--h)*.432) + 5px);
+ background:linear-gradient(#fffbec,#ffe8c9);border:var(--pen);border-radius:22px 23px 19px 24px;
+ box-shadow:0 3px 0 var(--ink),inset 0 -4px #ffd1aa;
+ font-size:clamp(14px,calc(var(--w)*.039),17px);font-weight:850;rotate:-3deg;
+ min-height:43px;padding:5px 12px 6px 9px;gap:5px;white-space:nowrap}
+#echoToggle:after{position:absolute;bottom:-8px;right:30%;content:"";width:11px;height:11px;background:#ffd1aa;transform:rotate(45deg);border:solid var(--ink);border-width:0 2.5px 2.5px 0}
+#echoToggle svg{width:1.56em;height:1.56em;stroke-width:2.2}
+#echoToggle span{display:flex;align-items:center;gap:4px}
+#echoToggle[aria-expanded=false] .done,#echoToggle[aria-expanded=true] .invite,#room.inFilm #echoToggle,#room:not([data-place=home]) #echoToggle{display:none}
+.evening #echoToggle{left:22%;bottom:calc(var(--h)*.257 + min(var(--w)*.698,var(--h)*.386) + 4px)}
+#room.chatting #echoToggle{background:#fff6da}
+#room.chatting :is(#actions,#words,#playLine),#room #playLine:not([hidden])~#words{display:none}
+#playLine,#echoLine{font-size:clamp(14px,calc(var(--w)*.044),20px);font-weight:800;line-height:1.28;text-align:center}
+#voiceDock{display:flex;flex-direction:column;align-items:center;gap:clamp(5px,1.15vh,11px);width:100%}
+#echoKeys{display:flex;gap:8px;justify-content:center;width:100%;align-items:center}
+#echoKeys button{min-height:46px;min-width:33%;padding:6px 9px;font-size:clamp(15px,calc(var(--w)*.043),20px);white-space:nowrap}
+#echoKeys [data-echo=record]{min-width:48%}
+#echoKeys .backBeat{min-width:38px;font-size:26px;line-height:1}
+#echoKeys .noteKey{min-width:21%;padding:4px;border:var(--pen);border-radius:28px 28px 21px 21px;
+ font-weight:900;background:#ffc7cd;box-shadow:inset 0 -5px 0 #c060682f,0 3px 0 var(--ink)}
+#echoKeys .noteKey svg{width:1.15em;height:1.15em;rotate:-13deg}
+#echoKeys .noteKey:nth-child(3){background:#ffe286}
+#echoKeys .noteKey:nth-child(4){background:#b9e3cd}
+.noteKey.sung{animation:keyPip .32s ease-out}
+.noteKey.sung.reply{animation-name:keyReply}
+@keyframes keyPip{28%{transform:translateY(3px);filter:brightness(1.26)}}
+@keyframes keyReply{40%{transform:translateY(-5px) rotate(-5deg);filter:brightness(1.27);box-shadow:0 0 15px #ffae6d}}
+#echoBars{display:inline-flex;gap:3px;align-items:center;height:18px;vertical-align:middle;margin-right:5px}
+#echoBars i{display:inline-block;width:4px;height:5px;border-radius:5px;background:#bc3655;transform:scaleY(calc(1 + var(--v,0)*2))}
+#echoBars i:nth-child(even){height:8px}
+#echoBars i:nth-child(3){height:11px}
+#voiceDock[data-mode=recording] #echoLine{color:#ac2944}
+@media(max-height:700px){
+ #echoToggle{min-height:37px;font-size:13px;padding:3px 9px}
+ #echoKeys button{min-height:41px;font-size:14px}
+ #echoLine,#playLine{font-size:14px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ #room #echoToggle{bottom:calc(var(--h)*.208 + min(var(--w)*.726,var(--h)*.432) + 3px);left:calc(var(--w)*.10);min-height:34px;font-size:12px;padding:2px 8px}
+ #room.evening #echoToggle{bottom:calc(var(--h)*.22 + min(var(--w)*.698,var(--h)*.386) + 5px)}
+ #echoKeys{gap:5px}
+ #echoKeys button{min-width:36%}
+ #voiceDock{gap:12px}
+}
+
+#room[data-place=home] #hearts.petting{left:12%;top:auto;bottom:calc(var(--base) + min(var(--h)*.31,var(--w)*.51))}
+#room[data-place=home] #hearts.petting i{animation-name:nuzzle}
+@keyframes nuzzle{0%{scale:.54}50%{opacity:.95}to{transform:translate(calc(var(--i)*21px),-74px) rotate(calc(var(--i)*28deg));opacity:0}}

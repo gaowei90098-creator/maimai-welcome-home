@@ -1,0 +1,106 @@
+/* 场景页签始终在手边。小屋里的物品本身就是按钮。 */
+#game{--pad:clamp(143px,calc(var(--h)*.2),184px);--base:calc(var(--bottom) + var(--pad) + var(--h)*.022)}
+#room #dialogue{--pad:inherit;padding:6px 9px 12px;gap:clamp(4px,.83vh,9px);justify-content:space-evenly}
+#places{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1px;border-bottom:1px dashed #d3a68a;padding:0 0 5px}
+#places button{min-height:36px;flex:1;white-space:nowrap;color:#774536;font-size:clamp(13px,3.9vw,17px);font-weight:750;border-radius:17px}
+#places button[aria-current]{background:#9b4050;color:#fff9dd;box-shadow:inset 0 -3px #77323f}
+#room #actions .btn:only-child{width:72%}
+#room #actions :is(.btn,.secondary){min-height:46px;white-space:nowrap}
+#room #words{font-size:clamp(15px,calc(var(--w)*.046),21px)}
+#room{touch-action:pan-y}
+#room :is(button,.place){touch-action:pan-y}
+#room[data-place=paint] #firePen{touch-action:none}
+#room:not([data-place=home]) :is(#day,#night,#snacks),#room.inFilm #snacks,#room:not([data-place=home]) #wishTab{display:none}
+#room[data-place=paint] h1{visibility:hidden}
+#room:not([data-place=home]) #hearts{left:var(--heartX,55%);top:44%}
+#room[data-place=studio]{--heartX:65%}
+#room[data-place=desk]{--heartX:29%}
+#wallFrame{pointer-events:auto;z-index:4}
+#table{width:18%;top:38.4%;height:6%;right:0;min-width:0}
+#view{top:14%;left:20%;width:45%;height:24%;min-height:0}
+#seat{top:44.5%;left:64%;width:15%;height:6%;min-height:0;min-width:0;z-index:3}
+#room.inFilm :is(#nightTV,#nightChime,#nightMail,#nightGift,#paintWindow){display:none}
+#nightChime{left:75%;width:14%;top:12%;height:15%}
+#nightTV{left:0;top:32%;height:17%;width:13%}
+#nightGift{left:77%;top:64%;width:22%;height:11%}
+#paintWindow,#leavePaint{position:absolute;left:48%;top:21%;translate:-50% -50%;padding:8px 15px;min-height:43px;background:#321f44a8;border:1.6px solid #fff1bc;border-radius:40px;color:#fff2b4;box-shadow:0 0 13px #f4b78345;font-weight:750}
+#leavePaint{top:calc(var(--top) + 17px);left:12px;translate:none;font-size:15px}
+#nightMail{position:absolute;top:48.5%;width:14%;right:1%;height:6%;color:#6e3827;rotate:5deg;z-index:3}
+#nightMail svg{width:78%;height:auto;fill:#fff3cd;filter:drop-shadow(1px 3px #5935456b)}
+.biscuit{position:absolute;z-index:5;min-width:52px;aspect-ratio:1;width:min(21%,calc(var(--h)*.115));translate:-50% -50%;border-radius:22%;isolation:isolate}
+#snacks{left:72.5%;top:40.8%}
+.biscuit>*{pointer-events:none}
+#snacks .leaf{position:absolute;z-index:-1;left:-15%;top:48%;width:138%;height:64%;stroke-width:1.5}
+.evening #snacks .leaf{display:none}
+#packet{position:absolute;right:0;width:6.8%;top:38.6%;height:5.7%;z-index:5}
+#deskChime{top:8%;left:0;width:9%;height:14%}
+#room.evening #snacks{left:78%;top:51.6%;width:min(18%,calc(var(--h)*.1))}
+.biscuit:before{content:"";position:absolute;inset:43% -1% 9%;rotate:-4deg;border-radius:50%;border:2px solid #784136;background:radial-gradient(ellipse,#fff4ce 51%,#efb086 53% 57%,#fff8de 59%);box-shadow:0 2px 0 #843e2c,2px 5px 4px #3117194a}
+.biscuit i{width:110%;height:110%;position:absolute;background:var(--details) no-repeat 100% 100%/300% 200%;rotate:-9deg;filter:drop-shadow(0 2px 1px #75381944)}
+.biscuit:after{content:"✦";position:absolute;top:-7%;right:4%;font-size:18px;color:#fffac8;text-shadow:0 1px #783419,1px 0 #783419,0 -1px #783419,-1px 0 #783419;animation:biscuitShine 2.4s ease both infinite}
+.tasted .biscuit:after{display:none}
+.biscuit.bitten i{animation:nibble .52s ease}
+@keyframes nibble{30%{transform:translateY(-19%) rotate(13deg)}65%{transform:translateY(-4%) rotate(-4deg)}}
+@keyframes biscuitShine{0%,68%,100%{opacity:0;scale:.2}80%{opacity:1;scale:1.2}}
+.place{position:absolute;left:0;top:0;height:100%;width:var(--w);overflow:hidden;isolation:isolate;background-repeat:no-repeat}
+.place>button:not(.biscuit){position:absolute}
+#porch{background:var(--house) no-repeat 50% 50%/auto 100%}
+.evening #porch{background:var(--horizon) no-repeat 50% 100%/auto 200%}
+#frontDoor{left:34%;width:32%;top:43%;height:25%}
+#ringDoor{left:calc(50% + var(--h)*.096);translate:-50% -50%;width:14%;height:9%;top:61%}
+#ringDoor:after{content:"";display:block;width:12px;height:19px;background:radial-gradient(circle,#ff8391 32%,#713134 34% 43%,#ffebbb 45%);border:2px solid;border-radius:4px}
+#ringDoor.lit:after{background:#ffeb89;box-shadow:0 0 24px 10px #ffe684ba}
+#porch .friend{left:28%;width:min(43%,calc(var(--h)*.24))}
+#timeOfDay{right:4%;top:15%;font-size:14px;min-height:40px;padding:5px 13px;rotate:2deg}
+#studio,#desk{background-image:var(--day);background-size:300% 96%;background-position:0 0;background-color:#dc9a61}
+.evening :is(#studio,#desk){background-image:var(--evening);background-color:#8d5450}
+#studio .friend{left:63%;width:min(64%,calc(var(--h)*.35))}
+#tube{top:17%;height:27%;left:6%;width:49%;border-radius:14%}
+#tube i{position:absolute;inset:16% 2% 13% 36%;display:none;overflow:hidden;background:var(--memories) no-repeat 0 0/202% 202%;border-radius:14%;transform:skewY(-3deg);box-shadow:0 0 9px #ffdf9d}
+#tube.on i{display:block}
+#tvPhoto{top:7%;height:11%;left:22%;width:22%;rotate:6deg}
+#tvPhoto .photo{border:3px solid #fcdb99;box-shadow:0 2px 2px #693928}
+#desk{background-size:270% 94%;background-position:88% 0}
+#calendar{left:35%;top:11%;height:19%;width:21%}
+#calendar svg{display:none;position:absolute;bottom:4%;width:63%;height:50%;color:#d73562;rotate:15deg}
+.stamped #calendar svg{display:block}
+#deskLetter{top:42%;left:18%;width:21%;height:9%}
+#album{top:38%;left:39%;width:32%;height:13%}
+#deskSnack{top:46%;left:81%;width:24%}
+#deskBear{width:min(32%,calc(var(--h)*.196));left:78%;translate:-50% 0;bottom:calc(var(--base) + var(--h)*.018);background:var(--details) no-repeat 50% 100%/300% 200%}
+#desk .friend{bottom:var(--base);left:31%;width:min(57%,calc(var(--h)*.313),calc(var(--h)*.493 - var(--base)))}
+.friend{bottom:calc(var(--base) + var(--h)*.014);translate:-50% 0;z-index:2}
+#grass{background:#b2daee}
+#lawn,#runTo{position:absolute;inset:0;width:100%;height:100%}
+#lawn{pointer-events:none}
+#runner{left:0;top:0;transition:none;transform-origin:center bottom;border-radius:44%;will-change:transform}
+#firePen{display:block;width:100%;height:100%;cursor:crosshair}
+#paint{background:#241b39}
+#sheet[data-mode=sketch] img{display:block;max-width:100%;max-height:calc(var(--usable) - 185px);margin:10px auto;user-select:text;-webkit-touch-callout:default;border-radius:11px}
+@media(max-height:700px){
+ #room #dialogue{padding:4px 7px 8px;gap:3px}
+ #places{padding-bottom:3px}
+ #room #actions :is(.btn,.secondary){min-height:43px;padding:5px 9px;font-size:15px}
+ #room #actions .btn:only-child{font-size:17px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ #game{--base:calc(var(--h)*.17)}
+ #room #dialogue{padding:9px;gap:8px;min-height:57%}
+ #room #places button{font-size:12px;min-height:35px}
+ #room #actions{gap:7px}
+ #room #actions :is(.btn,.secondary){min-height:42px}
+ #room #actions .btn:only-child{width:89%}
+ #room #snacks{top:40.7%;left:calc(var(--w)*.717);width:calc(var(--w)*.18);min-width:40px}
+ #room.evening #snacks{left:calc(var(--w)*.77);top:51%;width:calc(var(--w)*.18)}
+ #room #leavePaint{top:8px;left:7px;min-height:35px;font-size:13px;padding:3px 8px}
+ #room:not([data-place=home]) header{justify-content:space-between}
+ #room:not([data-place=home]) .tools{margin-left:auto}
+ #room #words{font-size:15px}
+ #deskSnack{min-width:42px;top:49%}
+ #deskLetter,#album{translate:0 3vh}
+ #studio{background-size:300% 100%}
+ #desk{background-size:270% 100%}
+ #desk .friend{bottom:calc(var(--base) + 2%);width:min(56%,calc(var(--h)*.286))}
+ #timeOfDay{top:5%;padding:3px 9px;font-size:12px;min-height:36px}
+}
+#deskBear.gone{visibility:hidden}

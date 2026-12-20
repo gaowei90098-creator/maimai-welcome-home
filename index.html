@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2b885">
+<title>麦麦，欢迎回家！ · 12 级纪念篇</title>
+<link rel="stylesheet" href="mobile.css">
+<link rel="stylesheet" href="wish.css">
+<link rel="stylesheet" href="explore.css">
+<link rel="stylesheet" href="companion.css">
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="paw" viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><ellipse cx="4" cy="10" rx="2.4" ry="3.3" transform="rotate(-23 4 10)"/><ellipse cx="9" cy="5.7" rx="2.5" ry="3.5" transform="rotate(-10 9 5.7)"/><ellipse cx="15.7" cy="6" rx="2.5" ry="3.5" transform="rotate(12 15.7 6)"/><ellipse cx="20.5" cy="10.8" rx="2.25" ry="3.2" transform="rotate(20 20.5 10.8)"/><path d="M4.6 18c0-2.2 2-3.1 3-5 2-4 7-4 9.1 0 1 2 3 3 3 5.5 0 2.3-2 3.4-4 3-2.7-.65-3.9-1.1-6.7-.15-2.8.9-4.4-1.2-4.4-3.35"/></g></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path fill="#ffa7ac" d="M3 4q4-3 9 0 5-3 9 0l1 15q-6-1.7-10 1-5-2.7-10-1Z"/><path d="M12 4v16M5.8 8h3M6 11.5h2.7M15 8h3M15 11.5h3"/></symbol>
+  <symbol id="muted" viewBox="0 0 24 24"><path fill="#ffb6bf" d="M3 9h4l6-5v16l-6-5H3z"/><path d="m17 10 5 5m0-5-5 5"/></symbol>
+  <symbol id="music" viewBox="0 0 24 24"><path d="M9 17V6l11-3v12M9 9l11-3"/><ellipse fill="#fd9a9f" cx="5.8" cy="17.8" rx="3.3" ry="2.8"/><ellipse fill="#fd9a9f" cx="17" cy="15.5" rx="3.1" ry="2.8"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" stroke-width="3.3"/></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18" stroke-width="3"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C9 18 1 13.5 1.5 7.9 2 2 9.5 1 12 6 16 1 22.5 3 22.5 8.2 22.5 13 16 18.5 12 21Z"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="1.7" y="4.5" width="20.5" height="15" rx="2" fill="#fff6d6"/><path d="m3 6 9 7 9-7"/><path d="M12 15q-6-3-3-5 2-1 3 1 2-2 3-1 3 2-3 5Z" fill="#ff849c" stroke-width="1.4"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M3 16v5h18v-5"/></symbol>
+  <symbol id="replay" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+  <symbol id="icon-gift" viewBox="0 0 24 24"><path fill="#ffb6bb" d="M4 11h16v10H4ZM2 7h20v5H2Z"/><path d="M12 7v14M12 7C1 6 6-4 12 7 18-4 23 6 12 7Z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10" stroke-width="3.5"/></symbol>
+ 
+<symbol id="bow" viewBox="0 0 28 26"><path d="M12 10C1 2 2 3 2 11s1 8 10 2m4-3c10-8 10-7 10 1s-1 8-10 2M12 14 6 23m10-9 6 9"/><rect x="11" y="9" width="6" height="6" rx="2" fill="#fff6d5"/></symbol>
+<symbol id="swap" viewBox="0 0 24 24"><path d="M2 9h19l-5-5M22 15H3l5 5"/></symbol>
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="note" viewBox="0 0 24 24"><path d="M6 18V5l14-3v14M6 9l14-3"/><ellipse cx="4" cy="18" rx="3" ry="2" fill="#e96c8b"/><ellipse cx="17" cy="16" rx="3" ry="2" fill="#e96c8b"/></symbol>
+</defs></svg>
+<main id="game" aria-label="麦麦的十二级纪念绘本">
+  <div id="room" data-place="home">
+    <div id="day">
+      <div class="paperBg" id="sunset"></div>
+      <button class="spot" id="tv" data-do="tv" aria-label="打开电视"></button>
+      <i id="pilot" hidden></i>
+      <button id="wallFrame" data-do="album" aria-label="打开相册" hidden></button>
+      <button class="spot" id="table" data-do="letter" aria-label="拆开桌上的信封"></button>
+      <button id="packet" data-do="snacks" aria-label="尝尝信旁边的饼干"></button>
+      <button class="spot" id="seat" data-do="seat" aria-label="坐到窗边"></button>
+      <button class="spot" id="view" data-do="go-grass" aria-label="到窗外的草地玩"></button>
+      <button class="spot" id="chime" data-do="chime" aria-label="碰一碰风铃"></button>
+      <span id="wave" aria-hidden="true">♪</span>
+      <span id="seal" hidden><svg><use href="#paw"/></svg></span>
+      <button id="bear" class="spot doll" data-do="bear" aria-label="抱抱小熊"></button>
+      <button id="hero" class="spot doll" data-do="cat" aria-label="摸摸麦麦的帽子"></button>
+      <button id="present" class="spot doll" data-do="gift" aria-label="拆开礼物"><span id="box"></span><i></i><span id="lid"></span><span class="blink" aria-hidden="true"></span></button>
+    </div>
+    <div id="night" hidden>
+      <div id="dusk" class="paperBg"></div>
+      <canvas id="sky" width="1" height="1" aria-hidden="true"></canvas>
+      <div id="shine"></div><button id="watch" class="doll" data-do="cat" aria-label="摸摸麦麦"></button>
+      <button id="nightTV" class="spot" data-do="tv" aria-label="打开电视"></button>
+      <button id="nightChime" class="spot" data-do="chime" aria-label="碰风铃"></button>
+      <button id="paintWindow" data-do="go-paint">✧ 画烟花</button>
+      <button id="nightGift" class="spot" data-do="card" aria-label="查看礼盒里的纪念卡"></button>
+      <button id="nightMail" data-do="letter" aria-label="读信"><svg><use href="#mail"/></svg></button>
+    </div>
+    <button class="biscuit" id="snacks" data-do="snacks" aria-label="吃饼干">
+      <svg class="leaf" aria-hidden="true" viewBox="0 0 110 58" preserveAspectRatio="none">
+        <defs><linearGradient id="wood" x2="0" y2="1"><stop stop-color="#ffc16f"/><stop offset="1" stop-color="#df8849"/></linearGradient></defs>
+        <path d="M29 32L25 55L35 56L39 31" fill="#a75435" stroke="#6c3529"/>
+        <path d="M102 10Q39 -2 8 19L8 31Q17 43 100 42L102 10Z" fill="#ac5939" stroke="#6c3529"/>
+        <path d="M104 4Q24 0 9 17Q2 26 39 30Q73 35 103 28" fill="url(#wood)" stroke="#7b422e"/>
+        <path d="M17 23Q23 27 53 29M13 19L17 15" fill="none" stroke="#ffda8c" stroke-width="2"/>
+      </svg><i></i></button>
+    <section class="place" id="porch" hidden aria-label="家门口">
+      <button id="timeOfDay" class="secondary" data-do="switch" hidden></button>
+      <button id="frontDoor" data-do="go-home" aria-label="推门进屋"></button>
+      <button id="ringDoor" data-do="bell" aria-label="按门铃"></button>
+      <button class="doll friend" data-do="cat" aria-label="摸摸麦麦"></button>
+    </section>
+    <section class="place" id="studio" hidden aria-label="电视角">
+      <button id="tvPhoto" data-do="album" aria-label="翻相册"></button>
+      <button id="tube" data-do="tv" aria-label="打开电视"><i></i></button>
+      <button class="doll friend" data-do="cat" aria-label="摸摸麦麦"></button>
+    </section>
+    <section class="place" id="desk" hidden aria-label="小圆桌">
+      <button id="deskChime" data-do="chime" aria-label="听风铃"></button>
+      <button id="calendar" data-do="calendar" aria-label="在小票上盖爪印"><svg><use href="#paw"/></svg></button>
+      <button id="deskLetter" data-do="letter" aria-label="拆开桌上的信封"></button>
+      <button id="album" data-do="album" aria-label="翻相册"></button>
+      <button id="deskSnack" class="biscuit" data-do="snacks" aria-label="吃饼干"><i></i></button>
+      <button id="deskBear" class="doll" data-do="bear" aria-label="抱抱小熊"></button>
+      <button class="doll friend" data-do="cat" aria-label="摸摸麦麦"></button>
+    </section>
+    <section class="place" id="grass" hidden aria-label="去草地吹风">
+      <canvas id="lawn" width="1" height="1" aria-hidden="true"></canvas>
+      <button id="runTo" aria-label="点草地让麦麦跑过来" data-do="run"></button>
+      <button id="runner" data-do="jump" aria-label="让麦麦跳起来"></button>
+    </section>
+    <section class="place" id="paint" hidden aria-label="窗边画烟花">
+      <canvas id="firePen" aria-label="用手指画一笔，松手放烟花"></canvas>
+      <button id="leavePaint" class="secondary" data-do="go-home">‹ 回客厅</button>
+    </section>
+    <header>
+      <h1><svg id="titleArt" viewBox="0 0 476 126" role="img" aria-label="麦麦，欢迎回家！">
+    <defs>
+     <path id="mai" d="M11 12 53 12M14 24 51 24M5 36Q33 35 58 36M33 4 32 34M27 37Q22 46 7 51M25 44 47 44Q39 60 11 64M21 49Q37 60 56 63"/>
+     <g id="brand1"><use href="#mai" transform="translate(18 12) rotate(-8 30 34)"/><use href="#mai" transform="translate(87 8) rotate(4 30 32)"/><path d="M158 61q0 8-5 13"/></g>
+     <g id="brand2">
+      <path transform="translate(170 17) rotate(-3 28 30)" d="M3 14h20Q21 39 2 56M5 25 23 49M36 6Q33 18 27 25M35 16h21l-4 11M40 25q0 18-16 33M41 33q3 14 15 23"/>
+      <path transform="translate(234 13) rotate(3 27 30)" d="M4 8 11 15M2 29l9-1v20M2 57Q10 46 17 51t40 4M31 6 22 11v33l8-4M37 45V12h16v25h-5"/>
+      <path transform="translate(300 14) rotate(-5 26 30)" d="M4 56 4 8Q22 6 51 8L52 56M5 53l45 1M20 38 19 22h18v17Z"/>
+      <path transform="translate(363 12) rotate(5 26 30)" d="m27 3 4 5M4 20v-9h50v8M15 23h28M25 23Q17 30 5 33M25 27q10 11 8 24-1 9-13 6M27 34Q15 42 7 43M31 43Q20 52 6 55M51 27l-14 9q8 12 19 16"/>
+      <path d="m449 22-6 28m-3 15 0 1"/>
+     </g>
+     <g id="word"><use href="#brand1"/><use href="#brand2"/></g>
+    </defs>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+     <use href="#word" stroke="#fff9e8" stroke-width="28" y="3"/>
+     <use href="#word" stroke="#512b26" stroke-width="19" y="4"/>
+     <use href="#word" stroke="#512b26" stroke-width="18"/>
+     <use href="#brand1" stroke="#ff8da7" stroke-width="10.5"/>
+     <use href="#brand2" stroke="#ffe679" stroke-width="9.5"/>
+     <path d="M89 107Q222 98 383 103" stroke="#4e2b27" stroke-width="37"/>
+     <path d="M89 106Q222 97 383 102" stroke="#ffb6bc" stroke-width="30"/>
+     <use href="#paw" x="89" y="95" width="21" height="21" color="#743a36"/>
+     <use href="#paw" x="363" y="91" width="21" height="21" color="#743a36"/>
+    </g>
+    <text x="236" y="111" text-anchor="middle" fill="#4b2826" style="font-size:23px;font-weight:1000;letter-spacing:3px" transform="rotate(-1 236 103)">粉丝团 Lv.12 纪念篇</text>
+   </svg></h1>
+      <div class="tools"><button class="circle" data-do="journal" aria-label="小屋手册"><svg><use href="#book"/></svg></button>
+      <button class="circle audio" data-do="audio" aria-label="打开声音" aria-pressed="false"><svg><use href="#muted"/></svg></button></div>
+    </header>
+    <button id="echoToggle" aria-expanded="false" aria-controls="voiceDock">
+      <span class="invite"><svg aria-hidden="true" viewBox="0 0 26 26"><g transform="rotate(10 13 13)"><rect x="8" y="2" width="10" height="15" rx="5" fill="#ff95ab"/><path d="M5 12a8 8 0 0 0 16 0M13 20v4m-4 0h8M9 7h3m-3 4h3"/></g></svg>学我说话</span>
+      <span class="done"><svg aria-hidden="true"><use href="#icon-close"/></svg>结束</span>
+    </button>
+    <button id="wishTab" data-do="wish"><svg aria-hidden="true"><use href="#mail"/></svg>写信许愿</button>
+    <div id="hearts" aria-hidden="true"></div>
+    <section id="dialogue" aria-label="接下来">
+      <nav id="places" aria-label="自由探索">
+        <button data-do="go-porch">家门口</button><button data-do="go-studio">电视角</button><button data-do="go-home" aria-current="page">客厅</button><button data-do="go-desk">小圆桌</button><button data-do="go-grass">草地</button>
+      </nav>
+      <p id="playLine" aria-live="polite" hidden></p>
+      <section id="voiceDock" aria-label="和麦麦学说话" hidden>
+        <p id="echoLine"><span id="echoBars" aria-hidden="true" hidden><i></i><i></i><i></i><i></i><i></i></span><span id="echoStatus" role="status"></span></p>
+        <div id="echoKeys"></div>
+      </section>
+      <p id="words" aria-live="polite"></p>
+      <div id="actions"></div>
+    </section>
+  </div>
+  <div id="stage" aria-label="动画" hidden>
+    <canvas id="movie" width="1" height="1"></canvas>
+    <section id="meter" hidden>
+      <canvas id="lights" width="1" height="1" aria-hidden="true"></canvas>
+      <span>麦麦的粉丝灯牌 Lv.<b id="grade">0</b>，满级 Lv.20</span>
+    </section>
+    <div id="subtitle" aria-live="polite"></div>
+    <div id="controls"><button class="circle audio" data-do="audio" aria-label="打开声音" aria-pressed="false"><svg><use href="#muted"/></svg></button><button id="skip" data-do="skip">跳过 <svg><use href="#right"/></svg></button></div>
+  </div>
+  <div id="cover"><svg><use href="#paw"/></svg><strong>麦麦，欢迎回家！</strong><span id="waitText">正在推开小屋的门…</span></div>
+  <div id="tip" role="status" hidden></div>
+</main>
+<i id="cookieFly" aria-hidden="true" hidden></i>
+<dialog id="sheet" aria-labelledby="modalTitle">
+ <div id="paper"></div>
+ <button class="circle audio" data-do="audio" aria-label="打开声音" aria-pressed="false"><svg><use href="#muted"/></svg></button>
+ <button class="circle" data-do="close" id="close" aria-label="关闭"><svg><use href="#icon-close"/></svg></button>
+</dialog>
+<script src="audio.js"></script>
+<script src="card.js"></script>
+<script src="motion.js"></script>
+<script src="meadow.js"></script>
+<script src="opening.js"></script>
+<script src="lights.js"></script>
+<script src="cinema.js"></script>
+<script src="wish-sky.js"></script>
+<script src="wish.js"></script>
+<script src="explore.js"></script>
+<script src="echo.js"></script>
+<script src="companion.js"></script>
+<script src="mobile.js"></script>
+</body></html>

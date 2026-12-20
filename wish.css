@@ -1,0 +1,286 @@
+/* 桌边的小信封。在动画里跟着客厅一起隐藏。 */
+#wishTab{
+  position:absolute;z-index:4;right:3%;top:36%;translate:0 -100%;
+  min-height:44px;padding:5px 12px;gap:5px;border:var(--pen);border-radius:19px;
+  background:#fff5d9;box-shadow:0 3px var(--ink),inset 0 -4px #ffd6ad;
+  font-size:clamp(14px,calc(var(--w)*.038),17px);font-weight:800;rotate:2deg
+}
+#wishTab:after{
+  content:"";position:absolute;right:27%;bottom:-7px;width:11px;height:11px;
+  border:solid var(--ink);border-width:0 2.5px 2.5px 0;rotate:45deg;background:#ffd6ad
+}
+#wishTab svg{width:1.55em;height:1.55em;rotate:-10deg}
+.evening #wishTab{top:auto;bottom:calc(var(--base) + 8px);translate:0;rotate:-2deg;background:#ffced1;box-shadow:0 3px var(--ink),inset 0 -4px #ffaebb}
+.evening #wishTab:after,.inFilm #wishTab{display:none}
+
+/* 许愿信使用单独的对话框，两份网页共用。 */
+#wishBox{
+  --ink:#49272a;--wine:#a43c54;--sheet:#fff8e6;--rule:#dec5a4;
+  --air:repeating-linear-gradient(124deg,#e9868e 0 10px,#fff8e6 10px 17px,#87b2b2 17px 27px,#fff8e6 27px 34px);
+  --gap:clamp(15px,5.4vw,26px);
+  position:fixed;inset:var(--wy,0px) 0 auto;width:100%;height:var(--wh,100vh);
+  max-height:none;max-width:none;margin:0;padding:calc(26px + var(--top)) 18px calc(22px + var(--bottom));
+  border:none;border-radius:0;background:none;box-shadow:none;color:var(--ink);overflow:auto;overscroll-behavior:contain;
+  font-size:16px;line-height:1.5;letter-spacing:0;font-weight:600;-webkit-text-size-adjust:100%;
+  user-select:none;-webkit-user-select:none;animation:none
+}
+#wishBox[open]{display:flex;align-items:center;flex-direction:column}
+#wishBox::backdrop{background:#231323a6;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#wishBox svg{flex:none;width:1.35em;height:1.35em;stroke-width:2;stroke:currentColor;fill:none}
+#wishBox :is(button,a){
+  font:inherit;font-weight:800;display:inline-flex;align-items:center;justify-content:center;
+  color:var(--ink);background:#fffaf0;border:2.5px solid;border-radius:30px;box-shadow:0 3px var(--ink),inset 0 -4px #79341e12;
+  padding:7px 10px;min-height:48px;gap:5px;line-height:1.3;text-decoration:none;cursor:pointer;
+  transition:transform .14s,filter .14s
+}
+#wishBox :is(button,a):active{transform:translateY(2px);filter:brightness(.96)}
+#wishBox :is(button,a):focus-visible,#wishBox input:focus-visible+.wishSeal{outline:3px solid #d94e69;outline-offset:3px}
+#wishBox .wishGo,#wishBox .wishX{background:linear-gradient(#ffc0c8,#ff9daf)}
+#wishBox .wishGo:disabled{background:#f0dfce;border-color:#b49a84;color:#947465;box-shadow:0 3px #b49a84;cursor:default}
+#wishBox .wishX{position:absolute;z-index:4;top:-16px;right:-12px;width:44px;height:44px;min-height:44px;padding:0}
+#wishBox .wishX svg{width:23px;height:23px}
+#wishBox .wishLink{
+  padding:3px;color:#853847;border:0;background:none;box-shadow:none;min-height:42px;
+  font-size:14px;font-weight:700;text-decoration:underline;text-underline-offset:4px
+}
+.wishCard{
+  width:min(100%,412px);margin:auto;flex:none;position:relative;border:3px solid;
+  box-shadow:0 5px var(--ink),0 12px 26px #1d0e1d40;background:var(--sheet);
+  border-radius:22px 18px 22px 19px;animation:wishAppear .22s ease-out
+}
+.wishInside{
+  overflow:hidden;border-radius:18px 15px 19px 16px;padding:31px var(--gap) 24px;
+  background:var(--air) top left / 100% 9px no-repeat,var(--air) bottom left / 100% 9px no-repeat,
+             radial-gradient(ellipse at 93% 39%,#ffe5bc59,transparent 70%)
+}
+@keyframes wishAppear{from{transform:translateY(12px) rotate(-2deg);opacity:0}}
+.wishBrand{font-size:13px;display:flex;align-items:center;gap:6px;letter-spacing:.13em;color:var(--wine);font-weight:800}
+#wishBox .wishBrand svg{width:20px;height:20px;stroke:var(--ink);rotate:-8deg}
+#wishBox h2{font-size:clamp(22px,6.6vw,28px);line-height:1.35;margin:6px 0 0;font-weight:900;letter-spacing:.05em;outline:none}
+.wishTop,.wishMeta,.wishEnd,.wishChoices,.wishRow{display:flex;align-items:center;justify-content:space-between}
+.wishTop{position:relative}
+.wishPost{
+  position:absolute;top:-5px;right:7px;width:62px;height:74px;border:4px solid #fffdf5;
+  box-shadow:0 1px 5px #985c4040;outline:1.5px dashed #bc7663;rotate:7deg;
+  background:#ffcaa3;display:grid;overflow:visible
+}
+.wishPost i{background:var(--wishPoses) no-repeat 100% 0/200% auto;position:absolute;inset:2px 0 0;transform:translateZ(0)}
+.wishPost b{
+  font:900 11px/15px "Arial Rounded MT Bold",sans-serif;color:#fff9dc;text-align:center;
+  letter-spacing:.16em;position:absolute;inset:auto 0 0;background:var(--wine)
+}
+.wishPost:before{
+  content:"";position:absolute;z-index:1;left:-44px;bottom:8px;width:60px;height:25px;rotate:-10deg;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='25'%3E%3Cpath d='M1 6Q15 -1 30 6T59 6M1 13Q15 6 30 13T59 13M1 20Q15 13 30 20T59 20' fill='none' stroke='%23955246' stroke-width='1.35' opacity='.75'/%3E%3C/svg%3E") no-repeat
+}
+.wishMeta{margin:17px 0 8px;gap:10px;color:#976357;font-size:13px;font-weight:700;letter-spacing:.1em}
+.wishMeta span{flex:1;border-bottom:1px dashed #d1a689}
+.wishMeta svg{color:#db8882;rotate:13deg}
+#wishText,.wishBody{
+  display:block;width:100%;padding:1px 5px 0 3px;color:#41252b;border:0;border-radius:0;resize:none;
+  font:500 18px/32px "Kaiti SC","STKaiti","PingFang SC","Microsoft YaHei",sans-serif;
+  background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-attachment:local;
+  height:161px;overflow:auto;overscroll-behavior:contain;white-space:pre-wrap;overflow-wrap:anywhere;
+  scrollbar-width:thin;scrollbar-color:#dfa28c transparent;user-select:text;-webkit-user-select:text;caret-color:var(--wine)
+}
+#wishText:focus{outline:none;--rule:#d99a89}
+#wishText::placeholder{color:#a47767;opacity:1}
+.wishBody{height:auto;min-height:161px;max-height:clamp(162px,calc(var(--wh)*.32),321px)}
+.wishEnd{min-height:37px;margin-top:6px;color:var(--wine);font-size:15px}
+.wishEnd b{font-family:"Kaiti SC","STKaiti","PingFang SC",sans-serif;font-size:17px;letter-spacing:.06em;rotate:-2deg}
+#wishCount{font:600 12px/1.5 sans-serif;color:#986e5a;letter-spacing:.05em}
+.wishChoices{gap:3px;margin:9px 0 17px;padding-top:16px;border-top:1px dashed #d9b699;font-size:15px;font-weight:800}
+#wishBox small{font-size:12px;display:block;color:#895949;letter-spacing:.02em;font-weight:500;margin-top:2px}
+.wishChoices>div{display:flex;gap:clamp(4px,2.2vw,12px)}
+.wishChoices label{position:relative;display:grid;place-items:center;min-width:44px;min-height:48px;cursor:pointer}
+.wishChoices input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.wishSeal{
+  display:inline-grid;place-items:center;position:relative;pointer-events:none;flex:none;
+  width:44px;height:44px;color:#ffffe8;background:var(--wax);border:2px solid var(--edge);
+  box-shadow:0 2px var(--edge),inset 0 2px #fff5,inset 0 -4px #6b204220;
+  border-radius:48% 53% 49% 52%;rotate:-8deg;transition:transform .17s
+}
+.wishSeal:before{content:"";position:absolute;inset:3px;border:1px dashed #fffad6dc;border-radius:50%}
+.tone0{--wax:#f5af48;--edge:#934f21;color:#873d24}
+.tone1{--wax:#f57688;--edge:#9c3748;rotate:6deg}
+.tone2{--wax:#b696ce;--edge:#724b8a;rotate:-7deg}
+#wishBox .wishSeal svg{width:59%;height:59%;stroke:none}
+.wishChoices input:checked+.wishSeal{outline:2px solid var(--edge);outline-offset:2px;transform:translateY(-3px)}
+.wishChoices input:checked+.wishSeal:after{
+  content:"✓";position:absolute;right:-7px;bottom:-6px;background:var(--ink);border:1.5px solid var(--sheet);
+  width:18px;height:18px;line-height:18px;font-family:sans-serif;font-size:13px;font-weight:900;color:white;border-radius:50%;text-align:center
+}
+.wishRow{gap:11px;justify-content:center;margin:17px 0 0}
+.wishRow+.wishRow{margin-top:7px}
+.wishRow>*{flex:1}
+.wishRow .wishGo{flex:1.28}
+.wishTip{color:#865947;font-size:12px;font-weight:500;text-align:center;margin-top:14px;line-height:1.5}
+.wishTip:empty{display:none}
+#wishBox[data-screen=read] .wishTip{margin-top:0}
+.wishEnd .wishSeal{width:39px;height:39px}
+#wishBox p{font-size:16px;line-height:1.75;margin:13px 0;font-weight:500}
+.wishStack{display:grid;gap:12px;max-height:max(175px,calc(var(--wh)*.46));overflow:auto;margin:20px -4px 8px;padding:4px 4px 6px;scrollbar-width:thin}
+#wishBox .wishItem{
+  border-radius:14px;width:100%;gap:12px;padding:12px 11px;text-align:left;justify-content:start;
+  background:linear-gradient(140deg,#ffe9c4,transparent 51%),#fffaf0;border:1.5px solid #cc9876;
+  font-size:15px;box-shadow:0 3px #ebc5a4
+}
+.wishItem span:nth-child(2){flex:1}
+.wishItem em{font-style:normal;font-size:14px;color:var(--wine)}
+.wishItem em:after{content:" ›"}
+.wishEmpty{text-align:center;padding:26px 0 0}
+.wishEmpty .wishSeal{width:65px;height:65px}
+.wishProof{margin:15px 0 10px;text-align:center}
+.wishProof img{
+  display:block;width:auto;max-width:100%;max-height:max(136px,calc(var(--wh) - 300px));margin:auto;
+  box-shadow:0 2px 9px #77372538;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default
+}
+.wishProof .wishRow{margin:0;font-size:13px}
+
+/* 窗边的封信动画。信里的文字只出现在信纸上。 */
+#wishBox[data-screen=sky]{padding:0;overflow:hidden;background:#1d1326db}
+.wishNight{
+  width:min(100%,calc(var(--wh)*.65),620px);height:100%;position:relative;isolation:isolate;
+  flex:none;overflow:hidden;color:#fff8da;background:linear-gradient(#292045,#7f536a);
+  box-shadow:0 0 90px #170d21
+}
+#wishBox .wishNight canvas,.wishShade{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none;cursor:default}
+#wishBox .wishNight .wishX{top:calc(var(--top) + 13px);right:14px;background:#fff5de}
+.wishShade{background:#180f27a8;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.wishEnvelope{
+  position:absolute;width:min(54%,225px);aspect-ratio:200/132;
+  left:50%;top:54%;translate:-50% -50%;perspective:650px;
+  background:#df986e;border-radius:6px 6px 12px 12px;box-shadow:0 6px 0 #4b292e,0 18px 22px #150e2533
+}
+#wishBox .wishEnvelope :is(.wishPocket,.wishFlap svg){
+  display:block;position:absolute;inset:0;width:100%;height:100%;stroke:#4b292e;stroke-width:3;fill:#ffd6a6
+}
+.wishFlap{
+  position:absolute;top:-1%;left:0;width:100%;height:57.58%;
+  transform-origin:center top;transform:rotateX(180deg)
+}
+#wishBox .wishSlip{
+  position:absolute;top:-41%;left:9%;width:82%;height:124%;border-radius:8px;border:2px solid #894f38;
+  background:var(--air) top /100% 7px no-repeat,repeating-linear-gradient(transparent 0 18%,#edc4a0 18% 19%),var(--sheet);
+  text-align:center;transform:rotate(-4deg)
+}
+#wishBox .wishSlip svg{display:inline-block;margin-top:11%;width:21%;height:auto;aspect-ratio:1;color:#ed7282;stroke:none}
+#wishBox .wishEnvelope .wishSeal{position:absolute;left:50%;top:51%;translate:-50% -50%;width:27%;height:auto;aspect-ratio:1;z-index:3}
+.wishThanks{
+  position:absolute;inset:auto 0 0;padding:calc(var(--wh)*.085) 5% calc(var(--bottom) + var(--wh)*.036);
+  background:linear-gradient(transparent,#251025c9 41%,#1c1126f5 94%);text-shadow:0 1px 4px #291022;
+  text-align:center;font-size:clamp(13px,3.65vw,16px);letter-spacing:.03em
+}
+#wishBox .wishThanks h2{font-size:clamp(21px,6vw,28px);margin:0 0 5px}
+.wishThanks .wishRow{margin-top:clamp(12px,2.3vh,21px);text-shadow:none;font-size:16px}
+.wishNight:not(.wishSending,.wishReplay,.wishFallback) :is(.wishEnvelope,.wishThanks){visibility:hidden}
+.wishLoading{position:absolute;inset:50% 0 auto;text-align:center;animation:wishReveal .18s .32s backwards}
+.wishSending .wishEnvelope{animation:wishFly 1.53s both}
+.wishSending .wishSlip{animation:wishTuck .52s .1s both}
+.wishSending .wishFlap{animation:wishFold .39s .48s both}
+.wishSending .wishSeal{animation:wishStamp .32s .76s both}
+.wishSending .wishShade{animation:wishClear .58s .97s both}
+.wishSending .wishThanks{animation:wishReveal .38s 2.65s backwards}
+.wishReplay .wishThanks{animation:wishReveal .38s 1.27s backwards}
+.wishReplay .wishShade{display:none}
+.wishFallback .wishEnvelope{transform:rotate(-5deg);top:44%}
+.wishFallback .wishFlap{transform:none;z-index:2}
+.wishFallback :is(.wishSlip,.wishShade){display:none}
+@keyframes wishFly{
+  0%{transform:translateY(27%) scale(.8) rotate(-6deg);opacity:.1}
+  18%,68%{transform:translateY(0) scale(1) rotate(-3deg);opacity:1}
+  76%{transform:translateY(6%) scale(1.04) rotate(3deg)}
+  96%{opacity:1}
+  100%{transform:translateY(calc(var(--wh)*-.17)) scale(.02) rotate(20deg);opacity:0}
+}
+@keyframes wishReveal{from{visibility:hidden;opacity:0;transform:translateY(12px)}to{visibility:visible;opacity:1}}
+@keyframes wishTuck{
+  0%{transform:translateY(-25%) rotate(-6deg)}
+  90%{opacity:1}
+  100%{transform:translateY(44%) scaleY(.42);opacity:0}
+}
+@keyframes wishFold{0%{transform:rotateX(180deg);z-index:0}50%{z-index:2}100%{transform:rotateX(0);z-index:2}}
+@keyframes wishStamp{0%{opacity:0;transform:scale(2.1) rotate(-27deg)}65%{opacity:1;transform:scale(.85)}100%{transform:scale(1)}}
+@keyframes wishClear{to{opacity:0;visibility:hidden}}
+@media(max-width:360px){
+  .wishPost{scale:.84;transform-origin:top right;right:4px}
+  .wishPost:before{left:-31px;width:42px}
+  .wishChoices{font-size:14px}
+  .wishChoices>div{gap:4px}
+  .wishChoices .wishSeal{width:39px;height:39px}
+  .wishRow{gap:8px}
+  #wishBox .wishRow :is(button,a):not(.wishLink){font-size:15px;padding-inline:5px}
+  #wishBox .wishItem{gap:7px;padding:11px 7px;font-size:14px}
+  .wishItem .wishSeal{width:36px;height:36px}
+  .wishTip{font-size:11.5px}
+}
+@media(max-height:650px){
+  .wishInside{padding-block:24px 20px}
+  .wishChoices{margin:5px 0 10px;padding-top:10px}
+  .wishRow{margin-top:10px}
+  .wishMeta{margin:12px 0 4px}
+  .wishThanks{padding-bottom:calc(15px + var(--bottom))}
+  .wishThanks .wishRow{margin-top:10px}
+  #wishBox .wishThanks h2{font-size:20px}
+}
+#wishBox.wishShort{padding-block:20px 12px}
+.wishShort .wishInside{padding-block:18px 15px}
+.wishShort[data-screen=compose] :is(.wishPost,.wishMeta,.wishBrand,.wishEnd b){display:none}
+#wishBox.wishShort[data-screen=compose] h2{margin:0;font-size:18px}
+.wishShort .wishEnd{margin:0;min-height:22px}
+.wishShort #wishText{margin-top:3px;height:clamp(64px,calc(var(--wh) - 289px),161px)}
+.wishShort .wishChoices{padding-top:5px;margin:0 0 4px}
+.wishShort .wishRow,.wishShort .wishTip{margin-top:7px}
+.wishShort .wishChoices .wishSeal{width:37px;height:37px}
+#wishBox.wishShort .wishRow :is(button,a){min-height:42px}
+@media(orientation:landscape) and (max-height:540px){
+  #wishTab{top:27%;padding:3px 8px;font-size:12px;min-height:36px}
+  .evening #wishTab{top:auto}
+  .wishNight{--scene:min(50%,calc(var(--wh)*.6));width:min(100%,550px)}
+  #wishBox .wishNight canvas{width:var(--scene);height:100%}
+  .wishThanks{left:var(--scene);padding:0 3% 0;top:50%;bottom:auto;transform:translateY(-50%);background:none}
+  .wishThanks .wishRow{flex-direction:column}
+  .wishThanks button{width:100%}
+  #wishBox .wishThanks h2{font-size:18px}
+  .wishNight .wishEnvelope{left:calc(var(--scene)*.5);width:calc(var(--scene)*.74)}
+  .wishSending .wishThanks,.wishReplay .wishThanks{animation-name:wishSideReveal}
+}
+@media(prefers-reduced-motion:reduce){
+  #wishBox *,#wishBox *:before,#wishBox *:after{animation:none!important;transition:none!important}
+  .wishNight :is(.wishEnvelope,.wishShade){display:none}
+}
+
+/* 第一次亮灯前只拍桌面，封贴留在信封上。 */
+.wishTabletop{
+  position:relative;isolation:isolate;overflow:hidden;margin:15px 0 19px;
+  height:clamp(180px,calc(var(--wh)*.33),272px);
+  border:2px solid #9d5c42;border-radius:14px;
+  background:linear-gradient(121deg,#ffeda362 0 21%,transparent 21% 28%,#fff2b967 28% 53%,transparent 53%),
+    repeating-linear-gradient(174deg,#de8e61 0 2px,#f5b278 3px 6px,#eca46d 7px 41px,#f5b07a 42px 45px);
+  box-shadow:inset 0 0 24px #913c2839
+}
+.wishTabletop:before,.wishTabletop:after{content:"";position:absolute;width:27%;aspect-ratio:1;right:-8%;top:-12%;background:#fff8d6;box-shadow:0 2px 6px #7d392e66;rotate:16deg;border:6px solid white}
+.wishTabletop:after{right:auto;top:auto;bottom:-16%;left:-10%;rotate:-10deg;background:repeating-linear-gradient(transparent 0 11px,#f2ceae 11px 12px),#fff7dc}
+.wishTabletop .wishEnvelope{z-index:1;top:59%;left:50%;width:min(59%,calc(var(--wh)*.31),204px);animation:wishRest 1.26s both}
+.wishTabletop .wishSeal{animation:wishStamp .32s .76s both,wishGleam .72s 1.01s}
+.wishReceipt{text-align:center;animation:wishReveal .32s 1.12s backwards}
+.wishReceipt [role=status]{margin:8px 0 18px;color:#844239;font-size:15px;line-height:1.6}
+#wishBox .studyTip{font-size:13px;color:#86314b;margin:7px 0 0}
+#wishBox.wishPaused *,#wishBox.wishPaused *:after,#wishBox.wishPaused *:before{animation-play-state:paused!important}
+#wishBox .wishThanks .wishLink{color:#fff8da;text-shadow:0 2px 3px #281222}
+@keyframes wishRest{from{transform:translateY(33%) rotate(-9deg);opacity:0}28%,74%{transform:rotate(-3deg);opacity:1}79%{transform:scale(.97) rotate(-3deg)}to{transform:rotate(-3deg)}}
+@keyframes wishGleam{45%{box-shadow:0 0 7px 3px #fffad3,0 0 19px 8px #ffe580;filter:brightness(1.22)}}
+@keyframes wishSideReveal{from{visibility:hidden;opacity:0}to{visibility:visible;opacity:1}}
+@media(orientation:landscape) and (max-height:540px){
+  #wishBox[data-screen=desk] .wishCard{width:min(100%,530px)}
+  [data-screen=desk] .wishInside{display:grid;grid-template-columns:43% 1fr;gap:14px;align-items:center;padding:17px}
+  [data-screen=desk] .wishBrand{display:none}
+  .wishTabletop{margin:0;height:min(61vh,215px)}
+  .wishReceipt [role=status]{margin:4px 0 8px}
+  #wishBox .wishReceipt h2{font-size:20px}
+  .wishThanks .wishRow+.wishRow{flex-direction:row}
+}
+@media(prefers-reduced-motion:reduce){
+ .wishTabletop .wishFlap{transform:none;z-index:2}
+ .wishTabletop .wishSlip{display:none}
+}
